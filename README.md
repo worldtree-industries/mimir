@@ -132,7 +132,7 @@ It reads its settings from the environment, and refuses to start if one is unusa
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
-| `DATABASE_URL` | Postgres connection string. | required |
+| `DATABASE_URL` | Postgres connection string. For certificate auth, give `sslcert` and `sslkey`: they are re-read for every new connection, so a renewed certificate is used without a restart. | required |
 | `PORT` | Port to listen on. | `8080` |
 | `MIMIR_RECONCILE_INTERVAL` | How often every Snapshot is republished from Postgres, as a Go duration. | `5m` |
 | `MIMIR_EXPIRY_INTERVAL` | How often the server expires what went unregistered for 60 days, as a Go duration. | `1h` |
